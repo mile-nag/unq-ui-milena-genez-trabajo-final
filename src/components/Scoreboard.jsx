@@ -1,4 +1,4 @@
-const formatScore = (value) => String(value).padStart(4, "0");
+import { formatScore } from "../utils/format";
 
 const Scoreboard = ({ score, wordCount, bestScore }) => {
   return (

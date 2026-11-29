@@ -48,7 +48,7 @@ const Leaderboard = ({ results, size }) => {
             result ? (
               <ResultRow key={result.date} result={result} index={index} />
             ) : (
-              <EmptyRow key={`empty-${index}`} result={result} index={index} />
+              <EmptyRow key={`empty-${index}`} index={index} />
             ))}
         </tbody>
       </table>

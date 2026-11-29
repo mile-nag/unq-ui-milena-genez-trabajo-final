@@ -81,8 +81,6 @@ body {
   border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark)
     var(--bevel-light);
   font: bold 11px var(--font-ui);
-  position: relative;
-  cursor: not-allowed;
 }
 
 button.win-title-btn {

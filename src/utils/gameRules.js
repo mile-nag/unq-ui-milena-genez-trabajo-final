@@ -4,7 +4,7 @@ export const calculateScore = (chain) => chain.reduce((total, word) => total + w
 
 export const LEADERBOARD_SIZE = 10;
 
-export const DEFAULT_ALIAS = "????";
+export const DEFAULT_ALIAS = "???";
 
 export const qualifiesForLeaderboard = (score, leaderboard) =>
   leaderboard.length < LEADERBOARD_SIZE || score > leaderboard.at(-1).score;

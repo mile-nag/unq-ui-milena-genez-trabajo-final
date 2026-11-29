@@ -51,8 +51,7 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
 - Cada letra de una palabra válida suma 1 punto.
 - Cada turno dura 15 segundos. El contador arranca con la primera palabra válida y vuelve
   a 15 con cada palabra válida. Si llega a 0, la partida termina.
-- Si al terminar el puntaje entra en el top 10, se puede guardar con un alias de hasta 4
-  caracteres.
+- Si al terminar el puntaje entra en el top 10, se puede guardar con un alias de hasta 3 caracteres.
 
 ---
 

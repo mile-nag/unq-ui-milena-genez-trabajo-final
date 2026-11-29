@@ -49,7 +49,6 @@ const GameOver = ({
               value={alias}
               onChange={handleAliasChange}
               maxLength={ALIAS_MAX_LENGTH}
-              size={ALIAS_MAX_LENGTH}
               placeholder={DEFAULT_ALIAS}
               autoComplete="off"
             />

@@ -33,11 +33,11 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
     <form onSubmit={handleSubmit}>
       <label htmlFor="word-input" className="word-label">
         {nextLetter ? (
-          <>
-            Próxima letra: <strong>{nextLetter.toUpperCase()}</strong>
-          </>
+          <span className="help-text">
+            Ahora escribí una palabra que empiece con: {nextLetter.toUpperCase()}
+          </span>
         ) : (
-          "Escribí cualquier palabra para empezar..."
+          <span className="help-text">. . .</span>
         )}
       </label>
       <div className="d-flex gap-2">
@@ -57,7 +57,6 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
             autoCapitalize="none"
             spellCheck={false}
             disabled={disabled}
-            aria-label="Palabra"
             aria-invalid={hasError}
             aria-describedby="word-feedback"
           />

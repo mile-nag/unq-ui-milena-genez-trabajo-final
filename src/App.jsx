@@ -12,10 +12,10 @@ const App = () => {
   const [leaderboard, setLeaderboard] = useState(getLeaderboard);
   const [lastAlias, setLastAlias] = useState(getLastAlias);
   const [showRules, setShowRules] = useState(false);
-  const [hiddenWindows, setHiddenWindows] = useState({ game: false, ranking: false });
+  const [isRankingHidden, setIsRankingHidden] = useState(false);
 
-  const toggleWindow = (name) => {
-    setHiddenWindows((previous) => ({ ...previous, [name]: !previous[name] }));
+  const toggleRanking = () => {
+    setIsRankingHidden((prev) => !prev );
   };
 
   const handlePlayAgain = () => {
@@ -62,15 +62,14 @@ const App = () => {
                 lastAlias={lastAlias}
                 onSaveScore={handleSaveScore}
                 onPlayAgain={handlePlayAgain}
-                isPaused={showRules || hiddenWindows.game}
               />
             </Window>
           </div>
 
-          <div className="col-lg-4" hidden={hiddenWindows.ranking}>
+          <div className="col-lg-4" hidden={isRankingHidden}>
             <Window
               title="TOP_10.EXE"
-              onMinimize={() => toggleWindow("ranking")}
+              onMinimize={toggleRanking}
             >
               <Leaderboard results={leaderboard} size={LEADERBOARD_SIZE} />
             </Window>
@@ -85,9 +84,9 @@ const App = () => {
         <span className="sunken taskbar-item">PALABRAS</span>
         <button
           type="button"
-          className={`taskbar-item ${hiddenWindows.ranking ? "win" : "sunken"}`}
-          aria-pressed={!hiddenWindows.ranking}
-          onClick={() => toggleWindow("ranking")}
+          className={`taskbar-item ${isRankingHidden ? "win" : "sunken"}`}
+          aria-pressed={!isRankingHidden}
+          onClick={toggleRanking}
         >
           TOP_10
         </button>
