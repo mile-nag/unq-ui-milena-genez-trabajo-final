@@ -64,13 +64,26 @@
   font-synthesis: weight;
 }
 
-.taskbar-start img {
-  position: relative;
-}
-
 .taskbar-item {
+  min-width: 0;
   padding: 6px 12px;
   font-size: var(--font-size-ui-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taskbar-reset {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.taskbar-start,
+.taskbar time {
+  flex: none;
 }
 
 .feedback-slot {
@@ -443,8 +456,4 @@
 .feedback-icon {
   margin-right: 8px;
   vertical-align: -2px;
-}
-
-.taskbar-reset {
-  margin-left: auto;
 }

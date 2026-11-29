@@ -123,8 +123,10 @@ const App = () => {
           type="button"
           className="win taskbar-item taskbar-reset"
           onClick={resetDesktop}
+          aria-label="Restaurar ventanas"
         >
-          Restaurar ventanas
+          <i className="bi bi-window-stack" aria-hidden="true" />
+          <span className="d-none d-sm-inline">Restaurar ventanas</span>
         </button>
         <Clock />
       </footer>
