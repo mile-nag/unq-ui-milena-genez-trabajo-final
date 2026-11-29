@@ -11,8 +11,8 @@
   --color-phosphor: #ceb4f3;
   --font-ui: "WIN95FA", Tahoma, Verdana, sans-serif;
   --font-screen: "VT323", monospace;
-  --font-size-ui: 1.2rem;
-  --font-size-ui-small: 1rem;
+  --font-size-ui: 1.25rem;
+  --font-size-ui-small: 1.125rem;
   --color-danger: #9b1050;
   --color-success: #1e6b45;
   --color-alert: #ff8fc8;
@@ -60,7 +60,7 @@ body {
     color-mix(in srgb, var(--color-titlebar) 70%, #ffffff)
   );
   color: var(--color-titlebar-text);
-  font: bold 14px var(--font-ui);
+  font: bold var(--font-size-ui-small) var(--font-ui);
 }
 
 .win-title-btns {
@@ -80,7 +80,7 @@ body {
   border: 2px solid;
   border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark)
     var(--bevel-light);
-  font: bold 11px var(--font-ui);
+  font: bold 14px var(--font-ui);
 }
 
 button.win-title-btn {
@@ -159,7 +159,7 @@ button.win-title-btn {
   border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark)
     var(--bevel-light);
   box-shadow: inset -1px -1px var(--bevel-shadow);
-  font: bold 15px var(--font-ui);
+  font: bold var(--font-size-ui-small) var(--font-ui);
   cursor: pointer;
 }
 

@@ -21,7 +21,7 @@ export const normalizeWord = (word) =>
     .trim()
     .toLowerCase()
     .normalize("NFC")
-    .replace(/[áéíóúñ]/g, (letter) => EQUIVALENCES[letter]);
+    .replace(/[áéíóúüñ]/g, (letter) => EQUIVALENCES[letter]);
 
 export const lastLetter = (word) => normalizeWord(word).at(-1);
 

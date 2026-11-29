@@ -37,7 +37,7 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
             Ahora escribí una palabra que empiece con: {nextLetter.toUpperCase()}
           </span>
         ) : (
-          <span className="help-text">. . .</span>
+          <span className="help-text">Escribí cualquier palabra para empezar</span>
         )}
       </label>
       <div className="d-flex gap-2">

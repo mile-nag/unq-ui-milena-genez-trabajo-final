@@ -15,7 +15,7 @@ const WordChain = ({ words }) => {
       aria-label="Cadena de palabras"
     >
       <p className="chain-header" aria-hidden="true">
-        <span className="prompt-user">user@palabras</span>:
+        <span className="prompt-user">user@palabras:~$</span>
       </p>
 
       {words.length === 0 ? (

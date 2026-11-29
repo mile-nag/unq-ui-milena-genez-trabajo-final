@@ -75,7 +75,7 @@
 }
 
 .timer-seconds {
-  font: bold 14px var(--font-ui);
+  font: bold var(--font-size-ui) var(--font-ui);
 }
 
 .timer-bar {
@@ -133,15 +133,6 @@
   display: block;
   margin-bottom: 6px;
   font-size: var(--font-size-ui);
-}
-
-.help-text strong {
-  font-size: var(--font-size-ui);
-  color: black;
-}
-
-.help-text{
-  font-size: 1.2 rem ;
 }
 
 .word-field {
