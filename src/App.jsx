@@ -88,7 +88,8 @@ const App = () => {
       </main>
 
       <footer className="win taskbar">
-        <span className="btn98 taskbar-start" aria-hidden="true">
+        <span className="btn98 taskbar-start" aria-hidden="true" data-tooltip="No disponible">
+          <img src="/start-icon.svg" alt="" width="20" height="15" />
           Inicio
         </span>
         <span className="sunken taskbar-item" data-tooltip="No disponible">PALABRAS</span>

@@ -51,6 +51,7 @@ const GameOver = ({
               maxLength={ALIAS_MAX_LENGTH}
               placeholder={DEFAULT_ALIAS}
               autoComplete="off"
+              autoFocus
             />
           </>
         )}
@@ -65,7 +66,7 @@ const GameOver = ({
             </button>
           </>
         ) : (
-          <button type="button" className="btn98" onClick={onPlayAgain}>
+          <button type="button" className="btn98" onClick={onPlayAgain} autoFocus>
             Jugar de nuevo
           </button>
         )}
