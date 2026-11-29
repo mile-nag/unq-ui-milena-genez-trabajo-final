@@ -37,7 +37,7 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
             Ahora escribí una palabra que empiece con: {nextLetter.toUpperCase()}
           </span>
         ) : (
-          <span className="help-text">Escribí cualquier palabra para empezar</span>
+          <span className="help-text">Escribí cualquier palabra para empezar acá: </span>
         )}
       </label>
       <div className="d-flex gap-2">
@@ -63,10 +63,11 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
         </div>
         <button
           type="submit"
-          className="btn98"
+          className={`btn98 word-submit ${disabled ? "is-busy" : ""}`}
           disabled={disabled || word === ""}
+          data-tooltip={!disabled && word === "" ? "Escribí una palabra primero" : undefined}
         >
-          {disabled ? "Validando" : "Enviar"}
+          {disabled ? "Validando..." : "Enviar"}
         </button>
       </div>
     </form>

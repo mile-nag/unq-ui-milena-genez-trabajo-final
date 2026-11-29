@@ -43,6 +43,15 @@
   border-bottom: 0;
 }
 
+.taskbar [data-tooltip] {
+  cursor: not-allowed;
+}
+
+.taskbar [data-tooltip]:hover::after {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
 .taskbar-start {
   display: inline-flex;
   align-items: center;
@@ -167,6 +176,11 @@
   font: 30px var(--font-screen);
   text-shadow: inherit;
   caret-color: var(--color-phosphor);
+}
+
+.word-submit[data-tooltip]:hover::after {
+  left: auto;
+  right: 0;
 }
 
 .feedback {
@@ -349,27 +363,54 @@
   color: var(--color-screen);
 }
 
-.rules-dialog {
-  pointer-events: auto;
-  width: 100%;
-}
-
-.rules-title {
-  margin: 0;
-  font: inherit;
-}
-
-.rules-screen {
-  padding: 14px 16px;
-}
-
 .rules-list {
   margin: 0;
   padding-left: 1.4em;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 22px;
+  font-size: var(--font-size-ui);
+}
+
+.dialog {
+  pointer-events: auto;
+  width: 100%;
+}
+
+.dialog-title {
+  margin: 0;
+  font: inherit;
+}
+
+.dialog-body {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.dialog-icon {
+  flex: none;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.dialog-icon-info {
+  color: var(--color-titlebar);
+}
+
+.dialog-icon-warning {
+  color: var(--color-warning);
+}
+
+.dialog-content p {
+  margin: 0 0 8px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 14px 14px;
 }
 
 .word-field.has-error {

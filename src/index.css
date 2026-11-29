@@ -18,6 +18,7 @@
   --color-alert: #ff8fc8;
   --color-sky-mid: #5f3e70;
   --color-sky-low: #b567a2;
+  --color-warning: #c99233;
 }
 
 body {
@@ -102,11 +103,15 @@ button.win-title-btn {
   cursor: not-allowed;
 }
 
-.win-title-disabled:hover::after {
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]:hover::after {
   content: attr(data-tooltip);
   position: absolute;
   top: calc(100% + 4px);
-  right: 0;
+  left: 0;
   z-index: 10;
   padding: 2px 6px;
   background: #ffffe1;
@@ -114,6 +119,22 @@ button.win-title-btn {
   color: #000000;
   font: var(--font-size-ui-small) var(--font-ui);
   white-space: nowrap;
+}
+
+.win-title-disabled[data-tooltip]:hover::after {
+  left: auto;
+  right: 0;
+}
+
+.win-menu-btn:not(:disabled):hover {
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark)
+    var(--bevel-light);
+}
+
+.win-menu-btn:disabled {
+  color: var(--bevel-shadow);
+  text-shadow: 1px 1px 0 var(--bevel-light);
+  cursor: not-allowed;
 }
 
 /* menu */
@@ -132,6 +153,12 @@ button.win-title-btn {
   color: #000000;
   font: var(--font-size-ui-small) var(--font-ui);
   cursor: pointer;
+}
+
+.win-menu-btn:disabled {
+  color: var(--bevel-shadow);
+  text-shadow: 1px 1px 0 var(--bevel-light);
+  cursor: default;
 }
 
 .win-menu-btn:hover {
@@ -172,7 +199,11 @@ button.win-title-btn {
 .btn98:disabled {
   color: var(--bevel-shadow);
   text-shadow: 1px 1px var(--bevel-light);
-  cursor: default;
+  cursor: not-allowed;
+}
+
+.btn98.is-busy {
+  cursor: progress;
 }
 
 .crt {

@@ -20,7 +20,7 @@ const ERROR_MESSAGES = {
     `"${word}" no empieza con "${letter.toUpperCase()}".`,
 };
 
-const Game = ({ leaderboard, lastAlias, onSaveScore, onPlayAgain }) => {
+const Game = ({ leaderboard, lastAlias, onSaveScore, onPlayAgain, onStart }) => {
   const [chain, setChain] = useState([]);
   const [feedback, setFeedback] = useState(NO_FEEDBACK);
   const [isValidating, setIsValidating] = useState(false);
@@ -63,7 +63,11 @@ const Game = ({ leaderboard, lastAlias, onSaveScore, onPlayAgain }) => {
         return false;
       }
 
-      setChain((previousChain) => [...previousChain, word]);
+      if (!hasStarted) {
+        onStart();
+      }
+      
+      setChain((prev) => [...prev, word]);
       resetTimer();
       setFeedback({
         message: `"${word}" suma ${word.length} ${word.length === 1 ? "punto" : "puntos"}.`,

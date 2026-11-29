@@ -4,6 +4,7 @@ import { addScore, getLastAlias, getLeaderboard, saveLastAlias } from "./storage
 import Leaderboard from "./components/Leaderboard";
 import Game from "./components/Game";
 import RulesDialog from "./components/RulesDialog";
+import RestartDialog from "./components/RestartDialog";
 import "./App.css";
 import Window from "./components/Window";
 
@@ -13,13 +14,21 @@ const App = () => {
   const [lastAlias, setLastAlias] = useState(getLastAlias);
   const [showRules, setShowRules] = useState(false);
   const [isRankingHidden, setIsRankingHidden] = useState(false);
+  const [hasGameStarted, setHasGameStarted] = useState(false);
+  const [showRestartConfirm, setShowRestartConfirm] = useState(false);
 
   const toggleRanking = () => {
     setIsRankingHidden((prev) => !prev );
   };
 
-  const handlePlayAgain = () => {
-    setGameNumber((previousNumber) => previousNumber + 1);
+  const startNewGame = () => {
+    setGameNumber((prev) => prev + 1);
+    setHasGameStarted(false);
+    setShowRestartConfirm(false);
+  };
+
+  const handleNewGame = () => {
+    setShowRestartConfirm(true);
   };
 
   const handleSaveScore = ({ alias, score, wordCount }) => {
@@ -47,7 +56,7 @@ const App = () => {
               title="PALABRAS_ENCADENADAS.EXE"
               menu={
                 <>
-                  <button type="button" className="win-menu-btn" onClick={handlePlayAgain}>
+                  <button type="button" className="win-menu-btn" onClick={handleNewGame} disabled={!hasGameStarted} data-tooltip={hasGameStarted ? undefined : "Empezá una partida primero"} >
                     <u>J</u>uego nuevo
                   </button>
                   <button type="button" className="win-menu-btn" onClick={() => setShowRules(true)}>
@@ -61,7 +70,8 @@ const App = () => {
                 leaderboard={leaderboard}
                 lastAlias={lastAlias}
                 onSaveScore={handleSaveScore}
-                onPlayAgain={handlePlayAgain}
+                onPlayAgain={startNewGame}
+                onStart={() => setHasGameStarted(true)}
               />
             </Window>
           </div>
@@ -81,7 +91,7 @@ const App = () => {
         <span className="btn98 taskbar-start" aria-hidden="true">
           Inicio
         </span>
-        <span className="sunken taskbar-item">PALABRAS</span>
+        <span className="sunken taskbar-item" data-tooltip="No disponible">PALABRAS</span>
         <button
           type="button"
           className={`taskbar-item ${isRankingHidden ? "win" : "sunken"}`}
@@ -93,6 +103,9 @@ const App = () => {
       </footer>
 
       {showRules && <RulesDialog onClose={() => setShowRules(false)} />}
+      {showRestartConfirm && (
+        <RestartDialog onConfirm={startNewGame} onCancel={() => setShowRestartConfirm(false)} />
+      )}
     </div>
   );
 };
