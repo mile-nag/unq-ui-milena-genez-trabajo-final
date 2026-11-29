@@ -80,6 +80,8 @@
 
 .timer-bar {
   align-self: flex-start;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   gap: 2px;
   padding: 3px;
@@ -87,7 +89,8 @@
 }
 
 .timer-block {
-  width: 30px;
+  flex: 1;
+  min-width: 0;
   height: 18px;
 }
 
@@ -137,6 +140,7 @@
 
 .word-field {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 8px;
