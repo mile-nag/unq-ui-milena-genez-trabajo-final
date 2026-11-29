@@ -1,4 +1,5 @@
 import { useId } from "react";
+import useDraggable from "../hooks/useDraggable";
 
 const ICONS = {
   info: "bi-info-circle-fill",
@@ -7,6 +8,7 @@ const ICONS = {
 
 const Dialog = ({ title, icon = "info", onClose, actions, children }) => {
   const titleId = useId();
+  const { style, handleProps } = useDraggable();
 
   const handleKeyDown = (e) => {
     if (e.key === "Escape") {
@@ -19,13 +21,14 @@ const Dialog = ({ title, icon = "info", onClose, actions, children }) => {
       <div className="modal-dialog modal-dialog-centered">
         <section
           className="win dialog"
+          style={style}
           role={icon === "warning" ? "alertdialog" : "dialog"}
           aria-modal="true"
           aria-labelledby={titleId}
           onClick={(e) => e.stopPropagation()}
           onKeyDown={handleKeyDown}
         >
-          <div className="win-titlebar">
+          <div className="win-titlebar" {...handleProps}>
             <h2 id={titleId} className="dialog-title">
               {title}
             </h2>

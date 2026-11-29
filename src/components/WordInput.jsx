@@ -19,7 +19,7 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (word === "") {
+    if (word === "" || disabled) {
       return;
     }
 
@@ -56,7 +56,7 @@ const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false })
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            disabled={disabled}
+            readOnly={disabled}
             aria-invalid={hasError}
             aria-describedby="word-feedback"
           />

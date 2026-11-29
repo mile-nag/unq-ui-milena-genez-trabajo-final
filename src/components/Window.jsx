@@ -1,8 +1,10 @@
 import { useId } from "react";
+import useDraggable from "../hooks/useDraggable";
 
-const Window = ({ title, menu, onMinimize, children }) => {
+const Window = ({ title, menu, onMinimize, resetKey, children }) => {
   const titleId = useId();
   const canMinimize = Boolean(onMinimize);
+  const { style, handleProps } = useDraggable(resetKey);
 
   const minimizeButton = (
     <button
@@ -17,8 +19,8 @@ const Window = ({ title, menu, onMinimize, children }) => {
   );
 
   return (
-    <section className="win" aria-labelledby={titleId}>
-      <div className="win-titlebar">
+    <section className="win" aria-labelledby={titleId} style={style}>
+      <div className="win-titlebar" {...handleProps}>
         <span id={titleId}>{title}</span>
         <span className="win-title-btns">
           {canMinimize && minimizeButton}

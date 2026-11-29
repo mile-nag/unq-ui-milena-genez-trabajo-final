@@ -216,3 +216,9 @@ button.win-title-btn {
   color: var(--color-phosphor);
   font-family: var(--font-screen);
 }
+
+.win-titlebar {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}

@@ -3,10 +3,12 @@ import { DEFAULT_ALIAS, LEADERBOARD_SIZE } from "./utils/gameRules";
 import { addScore, getLastAlias, getLeaderboard, saveLastAlias } from "./storage/leaderboard";
 import Leaderboard from "./components/Leaderboard";
 import Game from "./components/Game";
+import Dialog from "./components/Dialog";
 import RulesDialog from "./components/RulesDialog";
 import RestartDialog from "./components/RestartDialog";
 import "./App.css";
 import Window from "./components/Window";
+import Clock from "./components/Reloj";
 
 const App = () => {
   const [gameNumber, setGameNumber] = useState(1);
@@ -16,9 +18,16 @@ const App = () => {
   const [isRankingHidden, setIsRankingHidden] = useState(false);
   const [hasGameStarted, setHasGameStarted] = useState(false);
   const [showRestartConfirm, setShowRestartConfirm] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
+
+  const [layoutKey, setLayoutKey] = useState(0);
+  const resetDesktop = () => {
+    setLayoutKey((prev) => prev + 1);
+    setIsRankingHidden(false);
+  };
 
   const toggleRanking = () => {
-    setIsRankingHidden((prev) => !prev );
+    setIsRankingHidden((prev) => !prev);
   };
 
   const startNewGame = () => {
@@ -54,6 +63,7 @@ const App = () => {
           <div className="col-lg-8">
             <Window
               title="PALABRAS_ENCADENADAS.EXE"
+              resetKey={layoutKey}
               menu={
                 <>
                   <button type="button" className="win-menu-btn" onClick={handleNewGame} disabled={!hasGameStarted} data-tooltip={hasGameStarted ? undefined : "Empezá una partida primero"} >
@@ -61,6 +71,13 @@ const App = () => {
                   </button>
                   <button type="button" className="win-menu-btn" onClick={() => setShowRules(true)}>
                     <u>A</u>yuda: reglas
+                  </button>
+                  <button
+                    type="button"
+                    className="win-menu-btn"
+                    onClick={() => setShowAbout(true)}
+                  >
+                    A<u>c</u>erca de
                   </button>
                 </>
               }
@@ -79,6 +96,7 @@ const App = () => {
           <div className="col-lg-4" hidden={isRankingHidden}>
             <Window
               title="TOP_10.EXE"
+              resetKey={layoutKey}
               onMinimize={toggleRanking}
             >
               <Leaderboard results={leaderboard} size={LEADERBOARD_SIZE} />
@@ -101,11 +119,42 @@ const App = () => {
         >
           TOP_10
         </button>
+        <button
+          type="button"
+          className="win taskbar-item taskbar-reset"
+          onClick={resetDesktop}
+        >
+          Restaurar ventanas
+        </button>
+        <Clock />
       </footer>
 
       {showRules && <RulesDialog onClose={() => setShowRules(false)} />}
       {showRestartConfirm && (
-        <RestartDialog onConfirm={startNewGame} onCancel={() => setShowRestartConfirm(false)} />
+        <RestartDialog
+          onConfirm={startNewGame}
+          onCancel={() => setShowRestartConfirm(false)}
+        />
+      )}
+      {showAbout && (
+        <Dialog
+          title="Acerca de Palabras Encadenadas"
+          onClose={() => setShowAbout(false)}
+          actions={
+            <button
+              type="button"
+              className="btn98"
+              onClick={() => setShowAbout(false)}
+              autoFocus
+            >
+              Aceptar
+            </button>
+          }
+        >
+          <p className="leaderboard-title">Palabras Encadenadas</p>
+          <p>TFI Construcción de Interfaces de Usuario</p>
+          <p>Universidad Nacional de Quilmes</p>
+        </Dialog>
       )}
     </div>
   );
