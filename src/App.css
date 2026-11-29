@@ -93,7 +93,7 @@
 
 /* timer */
 .timer {
-  flex: 1 1 280px;
+  flex: 999 1 280px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -137,7 +137,7 @@
 }
 
 .scoreboard {
-  flex: 0 1 320px;
+  flex: 1 1 320px;
   display: flex;
   justify-content: space-around;
   align-items: center;

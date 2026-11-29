@@ -11,7 +11,7 @@ const useDraggable = (resetKey) => {
   }
 
   const handlePointerDown = (e) => {
-    if (e.button !== 0 || e.target.closest("button")) {
+    if (e.button !== 0 || e.pointerType === "touch" || e.target.closest("button")) {
       return;
     }
     dragStart.current = {
