@@ -51,7 +51,7 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
 - Cada letra de una palabra válida suma 1 punto.
 - Cada turno dura 15 segundos. El contador arranca con la primera palabra válida y vuelve
   a 15 con cada palabra válida. Si llega a 0, la partida termina.
-- Si al terminar el puntaje entra en el top 10, se puede guardar con un alias de hasta 3 caracteres.
+- Si al terminar el puntaje entra en el top 10, se puede guardar con un alias de hasta 3 caracteres (letras y números).
 
 ---
 
@@ -76,6 +76,11 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
 - **El contador se pausa mientras se espera la respuesta de la API.** Así, la demora de la
   red no le quita tiempo al jugador. Las validaciones locales son instantáneas y no lo pausan.
 - El input se bloquea mientras se valida una palabra, para evitar envíos superpuestos.
+- **Si la API no responde en 8 segundos, se cancela la consulta** y se muestra un error.
+  Como el contador está pausado durante la validación, sin este límite una API colgada
+  dejaría la partida congelada para siempre.
+- **Abrir la ayuda o el diálogo de "Juego nuevo" no pausa el contador.** Si las ventanas
+  pausaran el juego, se podrían usar para ganar tiempo extra pensando la próxima palabra.
 
 ## Leaderboard
 
@@ -92,21 +97,29 @@ Abrir en el navegador la URL que muestra la terminal (por defecto, `http://local
 ## Estructura del proyecto
 
 ```
+public/
+├── favicon.svg           // ícono de la pestaña
+└── start-icon.svg        // ícono del botón Inicio
 src/
 ├── components/
-│   ├── Game.jsx        // una partida -- cadena, validación y tiempo
-│   └── ...             // componentes de la interfaz
+│   ├── Game.jsx          // una partida -- cadena, validación y tiempo
+│   ├── Window.jsx        // ventana estilo Windows 98, reutilizable
+│   ├── Dialog.jsx        // diálogo modal genérico (info o advertencia)
+│   ├── RulesDialog.jsx   // ayuda con las reglas
+│   ├── RestartDialog.jsx // confirmación de "Juego nuevo"
+│   └── ...               // resto de los componentes de la interfaz
 ├── hooks/
-│   └── useCountdown.js // cuenta regresiva con pausa
+│   └── useCountdown.js   // cuenta regresiva con pausa
 ├── services/
-│   └── api.js          // API de validación
+│   └── api.js            // API de validación
 ├── storage/
-│   └── leaderboard.js  // lectura y escritura del ranking en localStorage
+│   └── leaderboard.js    // lectura y escritura del ranking en localStorage
 ├── utils/
-│   ├── words.js        // reglas de validación de palabras
-│   └── gameRules.js    // parámetros y reglas del juego
-├── App.jsx             // layout, leaderboard y datos que duran entre partidas
-└── main.jsx            // punto de entrada       
+│   ├── words.js          // reglas de validación de palabras
+│   ├── gameRules.js      // parámetros y reglas del juego
+│   └── format.js         // formato de puntajes y plurales
+├── App.jsx               // layout, ventanas, diálogos y datos entre partidas
+└── main.jsx              // punto de entrada
 ```
 
 ## Stack
