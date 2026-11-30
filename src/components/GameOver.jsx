@@ -66,7 +66,7 @@ const GameOver = ({
             </button>
           </>
         ) : (
-          <button type="button" className="btn98" onClick={onPlayAgain} autoFocus>
+          <button type="button" key="play-again" className="btn98" onClick={onPlayAgain} autoFocus>
             Jugar de nuevo
           </button>
         )}
