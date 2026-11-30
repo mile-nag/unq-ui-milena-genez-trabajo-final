@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const formatTime = (date) =>
-  date.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+  date.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false });
 
 const Clock = () => {
   const [now, setNow] = useState(() => new Date());

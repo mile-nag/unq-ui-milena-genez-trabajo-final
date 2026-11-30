@@ -6,7 +6,8 @@ const ALIAS_KEY = "palabras-encadenadas:alias";
 export const getLeaderboard = () => {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
   }

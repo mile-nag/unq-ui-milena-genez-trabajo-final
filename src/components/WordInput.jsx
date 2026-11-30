@@ -1,16 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 const MAX_WORD_LENGTH = 30;
 
-const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false }) => {
+const WordInput = ({ nextLetter, onSubmit, disabled = false, hasError = false, inputRef }) => {
   const [word, setWord] = useState("");
-
-  const inputRef = useRef(null);
 
   useEffect(() => {
     if (!disabled) {
       inputRef.current.focus();
     }
-  }, [disabled]);
+  }, [disabled, inputRef]);
 
   const handleChange = (e) => {
     setWord(e.target.value.replace(/\s/g, ""));

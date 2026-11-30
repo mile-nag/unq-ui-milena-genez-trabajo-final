@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { DEFAULT_ALIAS, LEADERBOARD_SIZE } from "./utils/gameRules";
 import { addScore, getLastAlias, getLeaderboard, saveLastAlias } from "./storage/leaderboard";
 import Leaderboard from "./components/Leaderboard";
@@ -8,7 +8,7 @@ import RulesDialog from "./components/RulesDialog";
 import RestartDialog from "./components/RestartDialog";
 import "./App.css";
 import Window from "./components/Window";
-import Clock from "./components/Reloj";
+import Clock from "./components/Clock";
 
 const App = () => {
   const [gameNumber, setGameNumber] = useState(1);
@@ -40,6 +40,24 @@ const App = () => {
     setShowRestartConfirm(true);
   };
 
+  const wordInputRef = useRef(null);
+  const focusWordInput = () => wordInputRef.current?.focus();
+
+  const closeRules = () => {
+    setShowRules(false);
+    focusWordInput();
+  };
+
+  const cancelRestart = () => {
+    setShowRestartConfirm(false);
+    focusWordInput();
+  };
+
+  const closeAbout = () => {
+    setShowAbout(false);
+    focusWordInput();
+  };
+
   const handleSaveScore = ({ alias, score, wordCount }) => {
     const updatedLeaderboard = addScore({
       alias: alias || DEFAULT_ALIAS,
@@ -66,10 +84,22 @@ const App = () => {
               resetKey={layoutKey}
               menu={
                 <>
-                  <button type="button" className="win-menu-btn" onClick={handleNewGame} disabled={!hasGameStarted} data-tooltip={hasGameStarted ? undefined : "Empezá una partida primero"} >
+                  <button
+                    type="button"
+                    className="win-menu-btn"
+                    onClick={handleNewGame}
+                    disabled={!hasGameStarted}
+                    data-tooltip={
+                      hasGameStarted ? undefined : "Empezá una partida"
+                    }
+                  >
                     <u>J</u>uego nuevo
                   </button>
-                  <button type="button" className="win-menu-btn" onClick={() => setShowRules(true)}>
+                  <button
+                    type="button"
+                    className="win-menu-btn"
+                    onClick={() => setShowRules(true)}
+                  >
                     <u>A</u>yuda: reglas
                   </button>
                   <button
@@ -89,6 +119,7 @@ const App = () => {
                 onSaveScore={handleSaveScore}
                 onPlayAgain={startNewGame}
                 onStart={() => setHasGameStarted(true)}
+                wordInputRef={wordInputRef}
               />
             </Window>
           </div>
@@ -106,11 +137,17 @@ const App = () => {
       </main>
 
       <footer className="win taskbar">
-        <span className="btn98 taskbar-start" aria-hidden="true" data-tooltip="No disponible">
+        <span
+          className="btn98 taskbar-start"
+          aria-hidden="true"
+          data-tooltip="No disponible"
+        >
           <img src="/start-icon.svg" alt="" width="20" height="15" />
           Inicio
         </span>
-        <span className="sunken taskbar-item" data-tooltip="No disponible">PALABRAS</span>
+        <span className="sunken taskbar-item" data-tooltip="No disponible">
+          PALABRAS
+        </span>
         <button
           type="button"
           className={`taskbar-item ${isRankingHidden ? "win" : "sunken"}`}
@@ -131,22 +168,19 @@ const App = () => {
         <Clock />
       </footer>
 
-      {showRules && <RulesDialog onClose={() => setShowRules(false)} />}
+      {showRules && <RulesDialog onClose={closeRules} />}
       {showRestartConfirm && (
-        <RestartDialog
-          onConfirm={startNewGame}
-          onCancel={() => setShowRestartConfirm(false)}
-        />
+        <RestartDialog onConfirm={startNewGame} onCancel={cancelRestart} />
       )}
       {showAbout && (
         <Dialog
           title="Acerca de Palabras Encadenadas"
-          onClose={() => setShowAbout(false)}
+          onClose={closeAbout}
           actions={
             <button
               type="button"
               className="btn98"
-              onClick={() => setShowAbout(false)}
+              onClick={closeAbout}
               autoFocus
             >
               Aceptar

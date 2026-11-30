@@ -125,6 +125,7 @@ src/
 ## Stack
 
 - [React](https://react.dev/) + [Vite](https://vite.dev/)
-- [Bootstrap](https://getbootstrap.com/) (solo CSS)
+- [Bootstrap](https://getbootstrap.com/)
+- [Bootstrap icons](https://icons.getbootstrap.com/)
 - [axios](https://axios-http.com/) para las llamadas HTTP
 - [oxlint](https://oxc.rs/) como linter

@@ -20,7 +20,7 @@ const ERROR_MESSAGES = {
     `"${word}" no empieza con "${letter.toUpperCase()}".`,
 };
 
-const Game = ({ leaderboard, lastAlias, onSaveScore, onPlayAgain, onStart }) => {
+const Game = ({ leaderboard, lastAlias, onSaveScore, onPlayAgain, onStart, wordInputRef }) => {
   const [chain, setChain] = useState([]);
   const [feedback, setFeedback] = useState(NO_FEEDBACK);
   const [isValidating, setIsValidating] = useState(false);
@@ -107,6 +107,7 @@ const Game = ({ leaderboard, lastAlias, onSaveScore, onPlayAgain, onStart }) => 
       ) : (
         <>
           <WordInput
+            inputRef={wordInputRef}
             nextLetter={nextLetter}
             onSubmit={handleWordSubmit}
             disabled={isValidating}

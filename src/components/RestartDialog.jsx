@@ -22,7 +22,6 @@ const RestartDialog = ({ onConfirm, onCancel }) => {
         </>
       }
     >
-      <p>La partida actual se va a perder.</p>
       <p>¿Querés empezar un juego nuevo?</p>
     </Dialog>
   );
